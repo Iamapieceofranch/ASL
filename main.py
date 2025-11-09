@@ -383,18 +383,19 @@ class ASLApp(ctk.CTk):
                                          font=ctk.CTkFont(size=22))
         self.quiz_question.grid(row=2, column=0, pady=30)
         
-        # Row 3-6: Answer buttons
+        # Row 3-6: Answer buttons (4 options)
         self.quiz_buttons = []
         option_labels = ["A)", "B)", "C)", "D)"]
         for i in range(4):
             btn = ctk.CTkButton(
                 self.tab_quiz, 
-                text=f"{option_labels[i]} Click 'START QUIZ' to begin", 
+                text=f"{option_labels[i]} (answer option {i+1})", 
                 width=500, 
                 height=60,
                 command=lambda idx=i: self.answer_quiz(idx),
                 font=ctk.CTkFont(size=18),
-                state="normal"
+                state="disabled",
+                fg_color="gray"
             )
             btn.grid(row=3+i, column=0, pady=10)
             self.quiz_buttons.append(btn)
@@ -842,6 +843,9 @@ class ASLApp(ctk.CTk):
         self.quiz_feedback.configure(text="", fg_color="transparent")
         self.update_quiz_stats()
         
+        # Change START QUIZ button appearance
+        self.start_quiz_btn.configure(text="🔄 RESTART QUIZ", fg_color="orange")
+        
         # Auto-load first question
         self.load_quiz_question()
     
@@ -874,7 +878,11 @@ class ASLApp(ctk.CTk):
             self.quiz_question.configure(text=f"What is '{q['sign']}'?")
             option_labels = ["A)", "B)", "C)", "D)"]
             for i, option in enumerate(q['options']):
-                self.quiz_buttons[i].configure(text=f"{option_labels[i]} {option}")
+                self.quiz_buttons[i].configure(
+                    text=f"{option_labels[i]} {option}",
+                    state="normal",
+                    fg_color=["#3B8ED0", "#1F6AA5"]
+                )
             
             self.quiz_feedback.configure(text="")
             self.quiz_timer_label.configure(text="")
